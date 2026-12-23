@@ -88,6 +88,7 @@ table.ledger{width:100%;border-collapse:collapse;font-size:.92rem}table.ledger t
 .buy{display:flex;gap:8px}.buy .plPrice{width:104px}.chg{font:500 1.2rem var(--serif);margin:4px 0 12px;color:var(--ok)}.chg.neg{color:var(--bad)}.chg:empty{display:none}.lv{height:8px;background:var(--mute);border-radius:9px;margin-top:7px}.lv i{display:block;height:100%;border-radius:9px}
 .hintp{font-size:.88rem;color:var(--ink-soft);margin-bottom:14px}
 @media(max-width:560px){.steps{font-size:.8rem;gap:4px}.pr-row:has(.buy){flex-wrap:wrap}.pr-row:has(.buy)>div:first-child{flex-basis:100%}.buy .plPrice{width:130px}}
+.dev .main .btn-primary:not(#tCreate):not(#lvSave):not(form *){display:none}.dev .topbar::after{content:"Developer view: look only";font-size:.85rem;background:var(--warnbg);color:var(--warn);border-radius:99px;padding:3px 12px}
 </style>
 </head>
 <body>
@@ -172,7 +173,7 @@ const bizByKey = Object.fromEntries(BIZ.map(b => [b.key, b]));
 
 const EXPENSE_CATEGORIES = ['Ingredients','Packaging','Fuel / Gas','Salaries','Rent','Utilities','Transport','Maintenance','Marketing','Other'];
 
-const ALL = ['ceo','coo','manager','accountant','supervisor','storekeeper','procurement','staff'];
+const ALL = ['developer','ceo','coo','manager','accountant','supervisor','storekeeper','procurement','staff'];
 const NAV = [
   {group:'Today', items:[
     {id:'today',       label:'Today', roles:ALL},
@@ -180,41 +181,41 @@ const NAV = [
     {id:'leaderboard', label:'Leaderboard', roles:ALL},
   ]},
   {group:'Money', items:[
-    {id:'dashboard', label:'Dashboard', roles:['ceo','coo','accountant']},
-    {id:'finance',   label:'Sales & Expenses', roles:['ceo','coo','accountant']},
-    {id:'refunds',   label:'Refunds & Receipts', roles:['ceo','coo','manager','accountant','supervisor','storekeeper']},
-    {id:'personal',  label:'Personal Funds', roles:['ceo','coo','accountant'], lock:'CEO · COO · Acct'},
+    {id:'dashboard', label:'Dashboard', roles:['developer','ceo','coo','accountant']},
+    {id:'finance',   label:'Sales & Expenses', roles:['developer','ceo','coo','accountant']},
+    {id:'refunds',   label:'Refunds & Receipts', roles:['developer','ceo','coo','manager','accountant','supervisor','storekeeper']},
+    {id:'personal',  label:'Personal Funds', roles:['developer','ceo','coo','accountant'], lock:'CEO · COO · Acct'},
   ]},
   {group:'Store', items:[
-    {id:'stocklevels', label:'Inventory Levels', roles:['ceo','coo','manager','accountant','storekeeper','procurement']},
-    {id:'stockreq',  label:'Stock Requests', roles:['ceo','coo','manager','accountant','storekeeper','procurement']},
-    {id:'stockmon',  label:'Stock Monitor', roles:['ceo','coo','manager','accountant','storekeeper','procurement']},
-    {id:'procurement', label:'Procurement', roles:['ceo','coo','manager','accountant','storekeeper','procurement']},
-    {id:'prices', label:'Price List', roles:['ceo','coo','manager','accountant','storekeeper','procurement']},
+    {id:'stocklevels', label:'Inventory Levels', roles:['developer','ceo','coo','manager','accountant','storekeeper','procurement']},
+    {id:'stockreq',  label:'Stock Requests', roles:['developer','ceo','coo','manager','accountant','storekeeper','procurement']},
+    {id:'stockmon',  label:'Stock Monitor', roles:['developer','ceo','coo','manager','accountant','storekeeper','procurement']},
+    {id:'procurement', label:'Procurement', roles:['developer','ceo','coo','manager','accountant','storekeeper','procurement']},
+    {id:'prices', label:'Price List', roles:['developer','ceo','coo','manager','accountant','storekeeper','procurement']},
   ]},
   {group:'People', items:[
-    {id:'staff',     label:'Staff & Onboarding', roles:['ceo','coo','manager']},
-    {id:'attendance',label:'Attendance', roles:['ceo','coo','manager','supervisor']},
-    {id:'leave',     label:'Leave Requests', roles:['ceo','coo','manager','accountant','supervisor','storekeeper','procurement','staff']},
-    {id:'payroll',   label:'Deductions & Bonuses', roles:['ceo','coo','manager','accountant','staff']},
-    {id:'tasks',     label:'Tasks', roles:['ceo','coo','manager','accountant','supervisor','storekeeper','procurement','staff']},
-    {id:'rosters',   label:'Weekly Rosters', roles:['ceo','coo','manager','supervisor','staff']},
+    {id:'staff',     label:'Staff & Onboarding', roles:['developer','ceo','coo','manager']},
+    {id:'attendance',label:'Attendance', roles:['developer','ceo','coo','manager','supervisor']},
+    {id:'leave',     label:'Leave Requests', roles:['developer','ceo','coo','manager','accountant','supervisor','storekeeper','procurement','staff']},
+    {id:'payroll',   label:'Deductions & Bonuses', roles:['developer','ceo','coo','manager','accountant','staff']},
+    {id:'tasks',     label:'Tasks', roles:['developer','ceo','coo','manager','accountant','supervisor','storekeeper','procurement','staff']},
+    {id:'rosters',   label:'Weekly Rosters', roles:['developer','ceo','coo','manager','supervisor','staff']},
   ]},
   {group:'Reports', items:[
-    {id:'acctrep',   label:'Accountant Reports', roles:['ceo','coo','accountant']},
-    {id:'mgrrep',    label:'Manager Reports', roles:['ceo','coo','manager']},
+    {id:'acctrep',   label:'Accountant Reports', roles:['developer','ceo','coo','accountant']},
+    {id:'mgrrep',    label:'Manager Reports', roles:['developer','ceo','coo','manager']},
   ]},
   {group:'Owners', items:[
-    {id:'approvals', label:'Approvals', roles:['ceo','coo','accountant']},
-    {id:'decisions', label:'Decisions Log', roles:['ceo','coo']},
-    {id:'activity',  label:'Activity Log', roles:['ceo','coo']},
-    {id:'logins',    label:'Login Activity', roles:['ceo','coo']},
+    {id:'approvals', label:'Approvals', roles:['developer','ceo','coo','accountant']},
+    {id:'decisions', label:'Decisions Log', roles:['developer','ceo','coo']},
+    {id:'activity',  label:'Activity Log', roles:['developer','ceo','coo']},
+    {id:'logins',    label:'Login Activity', roles:['developer','ceo','coo']},
   ]},
   {group:'Kitchen', items:[
-    {id:'sops',      label:'SOPs Library', roles:['ceo','coo','manager','supervisor']},
-    {id:'recipes',   label:'Recipes', roles:['ceo','coo','manager'], lock:'Locked'},
-    {id:'maint',     label:'Maintenance Log', roles:['ceo','coo','manager','accountant']},
-    {id:'infection', label:'Infection Control', roles:['ceo','coo','manager']},
+    {id:'sops',      label:'SOPs Library', roles:['developer','ceo','coo','manager','supervisor']},
+    {id:'recipes',   label:'Recipes', roles:['developer','ceo','coo','manager'], lock:'Locked'},
+    {id:'maint',     label:'Maintenance Log', roles:['developer','ceo','coo','manager','accountant']},
+    {id:'infection', label:'Infection Control', roles:['developer','ceo','coo','manager']},
   ]},
 ];
 
@@ -255,7 +256,7 @@ async function enterApp(session, fresh=false){
   if (profile.role === 'pending'){ showLoginError('Your account has no role yet. Ask the CEO or COO to set it.'); await sb.auth.signOut(); return; }
   me = { id: profile.id, name: profile.full_name || profile.username, role: profile.role };
   $('loginScreen').style.display = 'none';
-  $('app').classList.add('active');
+  $('app').classList.add('active'); $('app').classList.toggle('dev', me.role==='developer');
   $('userName').textContent = me.name;
   $('userRole').textContent = ROLE_LABELS[me.role] || me.role;
   $('avatarTxt').textContent = me.name.charAt(0).toUpperCase();
@@ -583,7 +584,7 @@ async function loadLedger(){
 }
 
 /* ---------- staff & team logins ---------- */
-const ROLE_LABELS = {ceo:'CEO', coo:'COO', manager:'Manager', accountant:'Accountant', supervisor:'Supervisor', storekeeper:'Storekeeper', procurement:'Procurement', staff:'Staff'};
+const ROLE_LABELS = {developer:'Developer', ceo:'CEO', coo:'COO', manager:'Manager', accountant:'Accountant', supervisor:'Supervisor', storekeeper:'Storekeeper', procurement:'Procurement', staff:'Staff'};
 
 function renderStaff(){
   const pc = $('pageContent');
@@ -604,8 +605,8 @@ function setStaffTab(t){
 }
 
 function renderLoginsTab(){
-  const canCreate = ['ceo','coo','manager'].includes(me.role);
-  const creatableRoles = me.role === 'manager' ? ['staff','storekeeper','supervisor','procurement'] : ['staff','storekeeper','supervisor','procurement','accountant','manager','coo','ceo'];
+  const canCreate = ['ceo','coo','manager','developer'].includes(me.role);
+  const creatableRoles = ['manager','developer'].includes(me.role) ? ['staff','storekeeper','supervisor','procurement'] : ['staff','storekeeper','supervisor','procurement','accountant','manager','coo','ceo'];
   $('staffTab').innerHTML = `
     ${canCreate ? `
     <div class="panel">
@@ -645,22 +646,23 @@ async function createLogin(){
   loadTeam();
 }
 
-const mayReset = p => p.id!==me.id && (has('ceo','coo') ? !['ceo','coo'].includes(p.role) : me.role==='manager' && ['staff','storekeeper','supervisor','procurement'].includes(p.role));
+const mayReset = p => p.id!==me.id && (has('ceo','coo') ? !['ceo','coo'].includes(p.role) : ['manager','developer'].includes(me.role) && ['staff','storekeeper','supervisor','procurement'].includes(p.role));
 async function loadTeam(){
   const { data, error } = await sb.from('profiles')
     .select('id, username, full_name, role, business_key, must_change, created_at')
     .order('created_at', { ascending: true });
   const el = $('teamList');
   if (error){ el.innerHTML = `<div class="loading">Could not load team: ${esc(error.message)}</div>`; return; }
-  if (!data || !data.length){ el.innerHTML = `<div class="loading">No team members yet.</div>`; return; }
+  const team = data.filter(p => p.role!=='developer' || p.id===me.id); // the developer account is kept off the portal's team list
+  if (!team.length){ el.innerHTML = `<div class="loading">No team members yet.</div>`; return; }
   const canEditRoles = ['ceo','coo'].includes(me.role);
   el.innerHTML = `<table class="ledger">
     <thead><tr><th>Name</th><th>Role</th><th>Business</th><th>Joined</th></tr></thead>
-    <tbody>${data.map(p => {
+    <tbody>${team.map(p => {
       const b = p.business_key ? (bizByKey[p.business_key]?.name || p.business_key) : '—';
       const roleCell = (canEditRoles && !['ceo','coo'].includes(p.role))
         ? `<select class="role-edit" data-id="${p.id}" style="padding:5px 8px;border:0;background:var(--field);min-height:40px;border-radius:10px;font:inherit;font-size:16px">
-            ${Object.entries({pending:'No access',...ROLE_LABELS}).filter(([v])=>!['ceo','coo'].includes(v)).map(([v,l]) => `<option value="${v}" ${v===p.role?'selected':''}>${l}</option>`).join('')}
+            ${Object.entries({pending:'No access',...ROLE_LABELS}).filter(([v])=>!['ceo','coo','developer'].includes(v)).map(([v,l]) => `<option value="${v}" ${v===p.role?'selected':''}>${l}</option>`).join('')}
            </select>`
         : `${ROLE_LABELS[p.role] || p.role}${p.id === me.id ? ' <span style="font-size:.84rem;color:var(--ink-soft)">(you)</span>' : ''}`;
       return `<tr>
@@ -1964,14 +1966,14 @@ const go = id => { currentPage=id; buildNav(); render(); scrollTo(0,0); };
 const addDays = (s,n)=>{ const [y,m,d]=s.split('-').map(Number), x=new Date(y,m-1,d+n); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`; };
 const asDate = s=>{ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
 async function renderToday(){
-  const none=Promise.resolve({data:[]}), store=has('ceo','coo','manager','accountant','storekeeper','procurement'), t0=today();
+  const none=Promise.resolve({data:[]}), store=has('developer','ceo','coo','manager','accountant','storekeeper','procurement'), t0=today();
   $('pageContent').innerHTML=`<div class="loading">Getting your day ready…</div>`;
   const [tk,pl,ap,lv,no,wd,fin,lv2]=(await Promise.all([ sb.from('tasks').select('*').order('created_at',{ascending:false}).limit(100),
     store?sb.from('procurement_lists').select('*').order('created_at',{ascending:false}).limit(40):none,
     has('ceo','coo')?sb.from('approval_requests').select('*').eq('status','pending'):none, isMgmt()?sb.from('leave_requests').select('*').eq('status','pending'):none,
     sb.from('notices').select('*').order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(3),
     has('ceo','coo','accountant')?sb.from('personal_withdrawals').select('*').eq('status','pending'):none,
-    has('ceo','coo','accountant')?sb.rpc('finance_totals',{p_from:addDays(t0,-((asDate(t0).getDay()+6)%7)),p_to:t0}):none,
+    has('ceo','coo','accountant','developer')?sb.rpc('finance_totals',{p_from:addDays(t0,-((asDate(t0).getDay()+6)%7)),p_to:t0}):none,
     has('manager','storekeeper')?sb.rpc('stock_levels'):none ])).map(r=>r.data||[]);
   if(currentPage!=='today') return;
   const side=me.role+'_ok', mine=tk.filter(t=>t.assigned_to===me.id), shown=mine.length||!isMgmt()?mine:tk, open=shown.filter(t=>t.status!=='done');
@@ -1994,7 +1996,7 @@ async function renderToday(){
       <div><div class="big">${total} <small>${total===1?'thing needs':'things need'} you</small></div>${needs.map(n=>`<button class="need" data-go="${n[2]}"><i></i><span>${n[1]}</span><b>${n[0]}</b></button>`).join('')||'<p style="margin-top:8px">Nothing is waiting on you right now.</p>'}</div></section>
     <div class="week">${[0,1,2,3,4,5,6].map(i=>{ const d=addDays(mon,i), m=pl.filter(l=>l.market_day===d).length, k=shown.filter(t=>t.due_date===d&&t.status!=='done').length;
       return `<div class="day ${d===t0?'now':''} ${m||k?'has':''}">${asDate(d).toLocaleDateString('en-GB',{weekday:'short'})}<b>${asDate(d).getDate()}</b><em>${m?'market':k?`${k} due`:''}</em></div>`; }).join('')}</div>
-    ${has('ceo','coo','accountant')?`<div class="biz-grid">${BIZ.map(b=>{ const f=x=>fin.filter(e=>e.business_key===b.key&&(e.entry_type==='sale')===x).reduce((a,e)=>a+Number(e.amount),0), rev=f(true), exp=f(false);
+    ${has('ceo','coo','accountant','developer')?`<div class="biz-grid">${BIZ.map(b=>{ const f=x=>fin.filter(e=>e.business_key===b.key&&(e.entry_type==='sale')===x).reduce((a,e)=>a+Number(e.amount),0), rev=f(true), exp=f(false);
       return `<div class="ticket"><div class="stripe" style="background:${b.color}"></div><div class="t-body"><h3>${b.name}</h3><div class="t-sub">This week</div><div class="row"><span class="lbl">Revenue</span><span class="val">${naira(rev)}</span></div><div class="row"><span class="lbl">Expenses</span><span class="val">${naira(exp)}</span></div><div class="row net"><span class="lbl">Net</span><span class="val ${rev>=exp?'pos':'neg'}">${naira(rev-exp)}</span></div></div></div>`; }).join('')}</div>`:''}
     <div class="cards">
       <div class="panel"><h3>${mine.length||!isMgmt()?'My tasks':'Team tasks'}</h3>${shown.slice(0,6).map(t=>`<button class="ck ${t.status==='done'?'done':''}" data-t="${t.id}" data-s="${t.status==='done'?'todo':'done'}"><i>${t.status==='done'?'\u2713':''}</i><span><span>${esc(t.title)}</span><small>${bizName(t.business_key)}${t.due_date?`, due ${asDate(t.due_date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`:''}</small></span></button>`).join('')||'<div class="loading">No tasks for you yet.</div>'}</div>
