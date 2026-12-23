@@ -1,6 +1,4 @@
-// Paste the two values between the quotes, then save (Commit changes).
-// Supabase > Project Settings > API Keys. Use the PUBLISHABLE key. Never put a secret key here.
 window.BACKROOM = {
-  url: '',
-  key: ''
+  url: 'https://jwskbvqmkvqokbrhyjcx.supabase.co',
+  key: 'sb_publishable_xln4QmgZ2Xn9n_335X_25A_pj2WbLjW'
 };
